@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>URL Shortener</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Lucide Icons mapping via feather icons for simplicity in vanilla -->
+    <script src="https://unpkg.com/feather-icons"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="app-bg"></div>
+
+    <div class="container">
+        <!-- Navigation -->
+        <nav class="navbar">
+            <a href="/" class="logo">
+                <div class="logo-icon-wrapper">
+                    <i data-feather="link"></i>
+                </div>
+                <span>Short<span class="text-gradient">o</span></span>
+            </a>
+            <div class="nav-links">
+                <a href="#features" class="btn btn-glass">Learn More</a>
+            </div>
+        </nav>
+
+        <!-- Main Content (Hero + Shortener) -->
+        <main class="hero-section">
+            <div class="glass-panel main-panel">
+                <div class="icon-header">
+                    <div class="icon-circle">
+                        <i data-feather="link-2" class="large-icon"></i>
+                    </div>
+                </div>
+
+                <h1 class="main-heading">
+                    Shorten Your Links.<br />
+                    <span class="text-gradient">Expand Your Reach.</span>
+                </h1>
+
+                <p class="sub-heading">
+                    A next-generation URL shortener built for speed. Transform your long URLs into powerful short links
+                    instantly.
+                </p>
+
+                <!-- URL Shortener Form -->
+                <form id="shortener-form" class="shortener-form">
+                    <div class="input-wrapper">
+                        <i data-feather="link" class="input-icon"></i>
+                        <input type="url" id="long-url" class="form-input"
+                            placeholder="Paste your long URL here (e.g., https://example.com/very/long/url)" required>
+                    </div>
+                    <button type="submit" id="submit-btn" class="btn btn-primary">
+                        <span id="btn-text">Shorten URL</span>
+                        <i data-feather="zap" class="btn-icon"></i>
+                    </button>
+                </form>
+
+                <!-- Loading State (Hidden by default) -->
+                <div id="loading" class="loading-state hidden">
+                    <div class="spinner"></div>
+                    <p>Generating your short link...</p>
+                </div>
+
+                <!-- Error State (Hidden by default) -->
+                <div id="error-message" class="error-message hidden">
+                    <i data-feather="alert-circle"></i>
+                    <span id="error-text">Failed to shorten URL.</span>
+                </div>
+
+                <!-- Result Area (Hidden by default) -->
+                <div id="result-area" class="result-area hidden">
+                    <h3 class="result-title"><i data-feather="check-circle" style="color: var(--success)"></i> Success!
+                    </h3>
+                    <div class="result-card">
+                        <div class="url-details">
+                            <p class="url-original" id="display-long-url"></p>
+                            <a href="#" target="_blank" class="url-short" id="display-short-url"></a>
+                        </div>
+                        <button id="copy-btn" class="btn btn-glass copy-btn" title="Copy to clipboard">
+                            <i data-feather="copy" id="copy-icon"></i>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Features Grid -->
+            <div id="features" class="features-grid">
+                <div class="glass-panel feature-card">
+                    <i data-feather="zap" class="feature-icon pink"></i>
+                    <h3>Lightning Fast</h3>
+                    <p class="text-muted">Instant programmatic redirect using reliable public API endpoints.</p>
+                </div>
+                <div class="glass-panel feature-card">
+                    <i data-feather="shield" class="feature-icon green"></i>
+                    <h3>Secure & Reliable</h3>
+                    <p class="text-muted">No saving sensitive data. Strictly converts long URLs to short aliases.</p>
+                </div>
+                <div class="glass-panel feature-card">
+                    <i data-feather="moon" class="feature-icon purple"></i>
+                    <h3>Beautiful UI</h3>
+                    <p class="text-muted">Clean, premium aesthetic with dynamic interactions and glassmorphism.</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Application Logic -->
+    <script src="script.js"></script>
+    <!-- Initialize Icons -->
+    <script>
+        feather.replace()
+    </script>
+</body>
+
+</html>
